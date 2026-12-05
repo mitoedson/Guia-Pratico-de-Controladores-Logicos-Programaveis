@@ -104,7 +104,7 @@ Os conceitos de comparação já apareciam nos temporizadores e contadores, nos 
 | Comparação mascarada | Não consultado | `MEQ` | Não consultado | Não encontrado |
 | Comparação por expressão | Expressão em ST | `CMP` | Não consultado | Não encontrado |
 
-Fontes: IEC e Hanssen (HANSSEN, 2015); PLC-5 (ROCKWELL AUTOMATION, 1998); Logix (ROCKWELL AUTOMATION, [s. d.]k); WLP (WEG, 2016). **Siemens e Schneider:** a completar.
+Fontes: IEC e Hanssen (HANSSEN, 2015); PLC-5 (ROCKWELL AUTOMATION, 1998); Logix (ROCKWELL AUTOMATION, [s. d.]k); WLP (WEG, 2016). **Siemens e Schneider:** ver [equivalências](siemens-e-schneider.md).
 
 ## Atualizações e comparação com versões mais recentes
 

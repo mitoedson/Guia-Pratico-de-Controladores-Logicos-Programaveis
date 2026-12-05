@@ -106,7 +106,7 @@ Fontes: IEC e Hanssen, nas seções anteriores; Rockwell (ROCKWELL AUTOMATION, 1
 
 - **Rockwell:** o PLC-5 descreve XIC e XIO como instruções que examinam um bit ligado ou desligado, e OTE como a que liga o bit se o degrau for verdadeiro e o desliga se for falso, semelhante a uma bobina de relé (ROCKWELL AUTOMATION, 1998). A página atual das instruções de bit lista as funções equivalentes, inclusive acionar um bit por um ciclo quando o degrau fica verdadeiro ou falso (ROCKWELL AUTOMATION, [s. d.]e).
 - **WEG WLP:** entre os elementos listados no manual há apenas dois contatos (NO e NC). A detecção de borda é feita por bobinas (PTS e NTS), que ligam o bit por um ciclo de varredura (WEG, 2016). Existe ainda a **bobina imediata**, que grava a saída no momento da execução, e não no fim do ciclo (WEG, 2016).
-- **Siemens e Schneider:** a completar.
+- **Siemens e Schneider:** ver [equivalências](siemens-e-schneider.md).
 
 ## Atualizações e comparação com versões mais recentes
 

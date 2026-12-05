@@ -116,7 +116,7 @@ No manual do PLC-5, o RTO preserva o valor acumulado mesmo quando o degrau fica 
 
 Uma diferença importante: no WLP, o ET **não zera** quando IN cai, ao contrário do que a norma mostra para o TON (WEG, 2016; INTERNATIONAL ELECTROTECHNICAL COMMISSION, 2003).
 
-Siemens e Schneider: detalhes dos blocos a completar.
+**Siemens e Schneider:** ver [equivalências](siemens-e-schneider.md).
 
 ## Atualizações e comparação com versões mais recentes
 

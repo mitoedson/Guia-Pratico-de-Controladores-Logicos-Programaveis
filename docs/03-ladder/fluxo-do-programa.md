@@ -140,7 +140,7 @@ No PLC-5, ao encontrar a TND, o processador zera o temporizador *watchdog*, faz 
 | Retorno antecipado | `RETURN` | `RET` | `RET` | Não consultado |
 | Fim temporário | Não consultado | `TND` | Não consultado | Não encontrado |
 
-Fontes: IEC (INTERNATIONAL ELECTROTECHNICAL COMMISSION, 2003; HANSSEN, 2015); PLC-5 (ROCKWELL AUTOMATION, 1998); Logix (ROCKWELL AUTOMATION, [s. d.]n; ROCKWELL AUTOMATION, [s. d.]o; ROCKWELL AUTOMATION, [s. d.]p); WLP (WEG, 2016). **Siemens e Schneider:** a completar.
+Fontes: IEC (INTERNATIONAL ELECTROTECHNICAL COMMISSION, 2003; HANSSEN, 2015); PLC-5 (ROCKWELL AUTOMATION, 1998); Logix (ROCKWELL AUTOMATION, [s. d.]n; ROCKWELL AUTOMATION, [s. d.]o; ROCKWELL AUTOMATION, [s. d.]p); WLP (WEG, 2016). **Siemens e Schneider:** ver [equivalências](siemens-e-schneider.md).
 
 ## Atualizações e comparação com versões mais recentes
 

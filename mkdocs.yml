@@ -64,6 +64,8 @@ nav:
       - Transferência e conversão de dados: 03-ladder/transferencia-e-conversao.md
       - Fluxo do programa: 03-ladder/fluxo-do-programa.md
       - Deslocamento e sequenciadores: 03-ladder/deslocamento-e-sequenciadores.md
+      - Imediatas e forçamento de E/S: 03-ladder/imediatas-e-forcamento.md
+      - Siemens e Schneider: 03-ladder/siemens-e-schneider.md
   - 4. FBD: 04-fbd/index.md
   - 5. Lógica e sequenciamento: 05-logica-sequenciamento/index.md
   - 6. Acionamentos e movimento: 06-acionamentos-movimento/index.md

@@ -38,13 +38,13 @@ alarme := contador.Q;
 ```
 
 ```text
- |  fotocelula   +------------+                         |
- +-----] [-------| CU       Q |---------------( )-------+
- |  reinicio     |            |                alarme   |
- +-----] [-------| RESET      |                         |
- |           30 -| PV     CV  |                         |
- |               |    CTU     |                         |
- |               +------------+                         |
+ |  fotocelula   +------------+                          |
+ +-----] [--------| CU       Q |---------------( )-------+
+ |  reinicio     |            |                alarme    |
+ +-----] [--------| RESET      |                          |
+ |           30 --| PV     CV  |                          |
+ |               |    CTU     |                          |
+ |               +------------+                          |
 ```
 
 Na norma, a entrada de reinício chama-se `R`. Na biblioteca padrão do CODESYS descrita pela ABB, chama-se `RESET`, e `PV` e `CV` são do tipo `WORD`, enquanto a norma usa `INT` (ABB, 2025c; INTERNATIONAL ELECTROTECHNICAL COMMISSION, 2003). Confira os nomes e tipos na biblioteca da sua plataforma.
@@ -92,7 +92,7 @@ Fontes: IEC (INTERNATIONAL ELECTROTECHNICAL COMMISSION, 2003) e ABB (2025c). Roc
 - **Diferença no `.DN` do CTD:** no PLC-5, o `.DN` do CTD fica ligado quando o acumulado é **maior ou igual** ao preset (ROCKWELL AUTOMATION, 1998). Na norma, o `Q` do CTD liga quando `CV <= 0` (INTERNATIONAL ELECTROTECHNICAL COMMISSION, 2003). A lógica é **diferente**, mesmo com nomes parecidos.
 - **RES:** zera o valor acumulado e os bits de status do contador. Em contador com o degrau habilitado, os bits `.CU` ou `.CD` ficam zerados enquanto o RES estiver ativo (ROCKWELL AUTOMATION, 1998).
 - **WEG WLP:** o CTU tem entradas `CU` e `R` e saída `Q`. `Q` liga ao atingir o preset e só desliga quando `R` vai a 1. Enquanto `R` está em 1, o contador fica zerado e não conta (WEG, 2016). O WLP tem ainda blocos de contagem de pulsos de encoder (CTENC) (WEG, 2016).
-- **Siemens e Schneider:** a completar.
+- **Siemens e Schneider:** ver [equivalências](siemens-e-schneider.md).
 
 ## Atualizações e comparação com versões mais recentes
 

@@ -153,7 +153,7 @@ O limite de 9999 vem do formato BCD em 16 bits (HANSSEN, 2015). Confira na sua p
 | Inteiro para BCD | `*_TO_BCD_*` | `TOD` | Não consultado | Não encontrado |
 | BCD para inteiro | `*_BCD_TO_*` | `FRD` | Não consultado | Não encontrado |
 
-Fontes: IEC (INTERNATIONAL ELECTROTECHNICAL COMMISSION, 2003); PLC-5 (ROCKWELL AUTOMATION, 1998; PETRUZELLA, 2014); Logix (ROCKWELL AUTOMATION, [s. d.]l; ROCKWELL AUTOMATION, [s. d.]m); WLP (WEG, 2016). **Siemens e Schneider:** a completar.
+Fontes: IEC (INTERNATIONAL ELECTROTECHNICAL COMMISSION, 2003); PLC-5 (ROCKWELL AUTOMATION, 1998; PETRUZELLA, 2014); Logix (ROCKWELL AUTOMATION, [s. d.]l; ROCKWELL AUTOMATION, [s. d.]m); WLP (WEG, 2016). **Siemens e Schneider:** ver [equivalências](siemens-e-schneider.md).
 
 ## Atualizações e comparação com versões mais recentes
 

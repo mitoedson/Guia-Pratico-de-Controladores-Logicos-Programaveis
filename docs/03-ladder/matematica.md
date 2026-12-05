@@ -39,8 +39,8 @@ No Ladder, o trilho de energia é sempre verdadeiro, então as funções precisa
 4. Com `ENO` falso, os valores de todas as saídas da função são **dependentes da implementação**.
 
 ```text
- |   partida     +----------+                               |
- +-----] [-------| EN   ENO |-------------------------      |
+ |   partida     +----------+                                |
+ +-----] [--------| EN   ENO |-------------------------      |
  |   a ----------| IN1  OUT |---- c                         |
  |   b ----------| IN2      |                               |
  |               |   ADD    |                               |
@@ -117,7 +117,7 @@ Fontes: IEC (INTERNATIONAL ELECTROTECHNICAL COMMISSION, 2003; HANSSEN, 2015); PL
 - **PLC-5:** o capítulo de compute do manual reúne `CPT`, `ADD`, `SUB`, `MUL`, `DIV`, `NEG`, `CLR`, `SQR`, além de funções trigonométricas, logarítmicas e outras (ROCKWELL AUTOMATION, 1998). O `CPT` avalia uma expressão e guarda o resultado no destino. Seu tempo de execução é maior que o de uma instrução simples (PETRUZELLA, 2014).
 - **Bolton:** no Allen-Bradley, as instruções são `ADD`, `SUB`, `DIV`, `MUL` e `SQR`. No exemplo da `ADD`, a fonte A em `N7:1` é somada à fonte B em `N7:3` e o resultado vai para `N7:5` (BOLTON, 2015).
 - **WLP:** o bloco `MATH` tem `EN` e `ENO`, e `ENO` é uma cópia de `EN`. No formato ponto flutuante faz `+`, `-`, `*`, `/` e potência. No formato inteiro, também opera com palavras (`or`, `and`, `xor`, `nor`, `nand`, `xnor`, deslocamentos) e fornece saídas de overflow e sinal (WEG, 2016). O bloco `FUNC` executa raiz quadrada, seno, cosseno, tangente, exponencial, logaritmos, truncamento, parte fracionária e arredondamento (WEG, 2016).
-- **Siemens e Schneider:** a completar.
+- **Siemens e Schneider:** ver [equivalências](siemens-e-schneider.md).
 
 ## Atualizações e comparação com versões mais recentes
 

@@ -154,7 +154,7 @@ Não encontrei no manual do WLP blocos de FIFO, LIFO ou sequenciador.
 | Sequenciador de saída | Tabela e índice | `SQO` | `SQO` | Não encontrado |
 | Comparação e carga do sequenciador | Não encontrado | `SQI`, `SQC`, `SQL` | Mesma estrutura de controle de `SQI` e `SQL` | Não encontrado |
 
-Fontes: IEC (INTERNATIONAL ELECTROTECHNICAL COMMISSION, 2003); PLC-5 (ROCKWELL AUTOMATION, 1998; PETRUZELLA, 2014); Logix (ROCKWELL AUTOMATION, [s. d.]q; ROCKWELL AUTOMATION, [s. d.]r); WLP (WEG, 2016). **Siemens e Schneider:** a completar.
+Fontes: IEC (INTERNATIONAL ELECTROTECHNICAL COMMISSION, 2003); PLC-5 (ROCKWELL AUTOMATION, 1998; PETRUZELLA, 2014); Logix (ROCKWELL AUTOMATION, [s. d.]q; ROCKWELL AUTOMATION, [s. d.]r); WLP (WEG, 2016). **Siemens e Schneider:** ver [equivalências](siemens-e-schneider.md).
 
 ## Atualizações e comparação com versões mais recentes
 
