@@ -152,7 +152,9 @@ ______. **System and task watchdogs**. *In*: SCHNEIDER ELECTRIC. **EcoStruxure M
 
 ______. **Task types**. *In*: SCHNEIDER ELECTRIC. **EcoStruxure Machine Expert V2.1**: Modicon M241 Logic Controller: programming guide: ajuda online. [S. l.]: Schneider Electric, [s. d.]b. Disponível em: https://product-help.schneider-electric.com/Machine%20Expert/V2.1/en/m241prg/m241prg/D-SE-0008842.html. Acesso em: 21 nov. 2026.
 
-______. **Standard library**: idx-standard-lib. *In*: SCHNEIDER ELECTRIC. **EcoStruxure Machine Expert V2.1**: biblioteca Standard 3.5.15.0 (LibDoc 3.5.16.0): ajuda online. [S. l.]: Schneider Electric, 2019. Disponível em: https://product-help.schneider-electric.com/Machine%20Expert/V2.1/fr/standard/standard/modules/idx-standard-lib.html. Acesso em: 21 nov. 2026.
+______. **Standard library**: idx-standard-lib. *In*: SCHNEIDER ELECTRIC. **EcoStruxure Machine Expert V2.1**: biblioteca Standard 3.5.15.0 (LibDoc 3.5.16.0): ajuda online. [S. l.]: Schneider Electric, 2019a. Disponível em: https://product-help.schneider-electric.com/Machine%20Expert/V2.1/fr/standard/standard/modules/idx-standard-lib.html. Acesso em: 21 nov. 2026.
+
+______. **EcoStruxure Machine Expert**: programming guide. EIO0000002854.01. [S. l.]: Schneider Electric, dez. 2019b. Disponível em: arquivo PDF enviado pelo usuário (EcoStruxure_Machine_Expert_Programing_Guide.pdf). Acesso em: 21 nov. 2026.
 
 ______. **Standard library**: índice dos módulos. *In*: SCHNEIDER ELECTRIC. **EcoStruxure Machine Expert V2.2**: biblioteca Standard (LibDoc 4.0.0.0): ajuda online. [S. l.]: Schneider Electric, 2022. Disponível em: https://product-help.schneider-electric.com/Machine%20Expert/V2.2/it/Standard/Standard/modules/index.html. Acesso em: 21 nov. 2026.
 
@@ -162,11 +164,15 @@ ______. **HSCMain_M241**: Control a Main Type Counter for M241. *In*: SCHNEIDER 
 
 SIEMENS. **Programming guideline for S7-1200/1500**: TIA Portal. Entry ID: 81318674, V1.6. [S. l.]: Siemens Industry Online Support, dez. 2018. Disponível em: https://support.industry.siemens.com/cs/ww/en/view/81318674. Acesso em: 21 nov. 2026.
 
-______. **RS: Flipflop rücksetzen/setzen (STEP 7 Safety V20)**. *In*: SIEMENS. **Anweisungen STEP 7 Safety V20**. [S. l.]: Siemens, out. 2024a. Disponível em: https://docs.tia.siemens.cloud/r/de-de/v20/anweisungen-step-7-safety-v20/bitverknupfungen/kop/rs-flipflop-rucksetzen/setzen-step-7-safety-v20. Acesso em: 21 nov. 2026.
+______. **CMP ==: Gleich (STEP 7 Safety V20)**. *In*: SIEMENS. **Anweisungen STEP 7 Safety V20**. [S. l.]: Siemens, out. 2024a. Disponível em: https://docs.tia.siemens.cloud/r/de-de/v20/anweisungen-step-7-safety-v20/vergleicher/cmp-gleich-step-7-safety-v20. Acesso em: 21 nov. 2026.
+
+______. **RS: Flipflop rücksetzen/setzen (STEP 7 Safety V20)**. *In*: SIEMENS. **Anweisungen STEP 7 Safety V20**. [S. l.]: Siemens, out. 2024b. Disponível em: https://docs.tia.siemens.cloud/r/de-de/v20/anweisungen-step-7-safety-v20/bitverknupfungen/kop/rs-flipflop-rucksetzen/setzen-step-7-safety-v20. Acesso em: 21 nov. 2026.
+
+______. **S7-1200 Programmable controller**: system manual. V4.7, A5E02486680-AQ. [S. l.]: Siemens, dez. 2024c. Disponível em: arquivo PDF enviado pelo usuário (s71200_system_manual_en-US.pdf). Acesso em: 21 nov. 2026.
 
 ______. **S7-1500**: getting started. Edição 10/2021, A5E03981761-AD. [S. l.]: Siemens, out. 2021.
 
-______. **Timer operation (IEC timers)**. *In*: SIEMENS. **S7-1200 Programmable controller**: manual collection, versão V20. [S. l.]: Siemens, nov. 2024b. Disponível em: https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_frfr_20/basic-instructions/timer-operations/timer-operation-iec-timers. Acesso em: 21 nov. 2026.
+______. **SIMATIC S7-1500/ET 200MP Automation system**: system manual. A5E03461182-AP. [S. l.]: Siemens, nov. 2026. Disponível em: arquivo PDF enviado pelo usuário (s71500_et200mp_system_manual_en-US_en-US.pdf). Acesso em: 21 nov. 2026.
 
 WEG. **WLP**: manual del usuario. Serie WLP V10.00. [S. l.]: WEG, jun. 2016.
 
