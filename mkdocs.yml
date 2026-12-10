@@ -52,6 +52,9 @@ nav:
   - Início: index.md
   - 1. Fundamentos:
       - Visão geral: 01-fundamentos/index.md
+      - Arquitetura de um CLP: 01-fundamentos/arquitetura-do-clp.md
+      - Entradas e saídas: 01-fundamentos/entradas-e-saidas.md
+      - Endereçamento e imagem de processo: 01-fundamentos/enderecamento-e-imagem-de-processo.md
       - Ciclo de varredura: 01-fundamentos/ciclo-de-varredura.md
   - 2. IEC 61131-3: 02-iec-61131-3/index.md
   - 3. Ladder (LD):
