@@ -1,0 +1,1880 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Guia técnico de controladores lógicos programáveis e automação industrial">
+      
+      
+      
+      
+        <link rel="prev" href="../deslocamento-e-sequenciadores/">
+      
+      
+        <link rel="next" href="../siemens-e-schneider/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Imediatas e forçamento de E/S - Guia Prático de CLP</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/abnt.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#instrucoes-imediatas-e-forcamento-de-es" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="Guia Prático de CLP" class="md-header__button md-logo" aria-label="Guia Prático de CLP" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Guia Prático de CLP
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Imediatas e forçamento de E/S
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Guia Prático de CLP" class="md-nav__button md-logo" aria-label="Guia Prático de CLP" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Guia Prático de CLP
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Fundamentos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-fundamentos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-fundamentos/arquitetura-do-clp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitetura de um CLP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-fundamentos/entradas-e-saidas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entradas e saídas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-fundamentos/enderecamento-e-imagem-de-processo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Endereçamento e imagem de processo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-fundamentos/ciclo-de-varredura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ciclo de varredura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-iec-61131-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. IEC 61131-3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Ladder (LD)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3. Ladder (LD)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contatos-e-bobinas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contatos e bobinas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temporizadores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Temporizadores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contadores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contadores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../comparacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../matematica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matemática
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transferencia-e-conversao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transferência e conversão de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fluxo-do-programa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fluxo do programa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deslocamento-e-sequenciadores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deslocamento e sequenciadores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Imediatas e forçamento de E/S
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Imediatas e forçamento de E/S
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#o-que-e-e-quando-usar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O que é e quando usar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instrucoes-imediatas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instruções imediatas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Instruções imediatas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#por-que-existem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Por que existem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iin-e-iot-no-plc-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IIN e IOT no PLC-5
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iim-e-iom-no-slc-500" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IIM e IOM no SLC 500
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iot-no-logix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IOT no Logix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bobina-imediata-no-weg-wlp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bobina imediata no WEG WLP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemplo-1-ler-e-escrever-na-hora-certa-plc-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemplo 1: ler e escrever na hora certa (PLC-5)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#forcamento-de-es" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forçamento de E/S
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Forçamento de E/S">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#para-que-serve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Para que serve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forcar-entrada-e-forcar-saida-sao-coisas-diferentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forçar entrada e forçar saída são coisas diferentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forcamento-em-outras-plataformas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forçamento em outras plataformas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemplo-2-diagnostico-de-uma-saida-que-nao-liga" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemplo 2: diagnóstico de uma saída que não liga
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#equivalencias-entre-plataformas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Equivalências entre plataformas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#atualizacoes-e-comparacao-com-versoes-mais-recentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atualizações e comparação com versões mais recentes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erros-comuns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erros comuns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercícios
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../siemens-e-schneider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Siemens e Schneider
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-fbd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. FBD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-logica-sequenciamento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Lógica e sequenciamento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-acionamentos-movimento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Acionamentos e movimento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-instrumentacao-processo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Instrumentação e processo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08-comunicacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Comunicação e integração
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09-ihm-scada/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. IHM e SCADA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10-boas-praticas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Boas práticas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../99-referencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Referências
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#o-que-e-e-quando-usar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O que é e quando usar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instrucoes-imediatas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instruções imediatas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Instruções imediatas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#por-que-existem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Por que existem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iin-e-iot-no-plc-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IIN e IOT no PLC-5
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iim-e-iom-no-slc-500" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IIM e IOM no SLC 500
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iot-no-logix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IOT no Logix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bobina-imediata-no-weg-wlp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bobina imediata no WEG WLP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemplo-1-ler-e-escrever-na-hora-certa-plc-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemplo 1: ler e escrever na hora certa (PLC-5)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#forcamento-de-es" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forçamento de E/S
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Forçamento de E/S">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#para-que-serve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Para que serve
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forcar-entrada-e-forcar-saida-sao-coisas-diferentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forçar entrada e forçar saída são coisas diferentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forcamento-em-outras-plataformas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forçamento em outras plataformas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemplo-2-diagnostico-de-uma-saida-que-nao-liga" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemplo 2: diagnóstico de uma saída que não liga
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#equivalencias-entre-plataformas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Equivalências entre plataformas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#atualizacoes-e-comparacao-com-versoes-mais-recentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atualizações e comparação com versões mais recentes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erros-comuns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erros comuns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercícios
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="instrucoes-imediatas-e-forcamento-de-es">Instruções imediatas e forçamento de E/S<a class="headerlink" href="#instrucoes-imediatas-e-forcamento-de-es" title="Permanent link">&para;</a></h1>
+<h2 id="o-que-e-e-quando-usar">O que é e quando usar<a class="headerlink" href="#o-que-e-e-quando-usar" title="Permanent link">&para;</a></h2>
+<p>Dois recursos fogem do funcionamento normal do ciclo de varredura:</p>
+<ul>
+<li><strong>Instruções imediatas:</strong> interrompem a varredura do programa para atualizar a tabela de imagem de entrada com dados atuais, ou para atualizar um grupo de saídas com os dados da imagem de saída. São planejadas <strong>apenas para dados de E/S de tempo crítico</strong> (PETRUZELLA, 2014).</li>
+<li><strong>Forçamento:</strong> uma função de controle manual de substituição. Permite ao usuário ligar ou desligar uma entrada ou saída externa pelo teclado do dispositivo de programação, <strong>independentemente do estado do dispositivo de campo</strong> (PETRUZELLA, 2014).</li>
+</ul>
+<p>Para entender os dois, é útil rever o <a href="../../01-fundamentos/ciclo-de-varredura/">ciclo de varredura</a>: as entradas são lidas uma vez e as saídas só mudam no fim do ciclo.</p>
+<h2 id="instrucoes-imediatas">Instruções imediatas<a class="headerlink" href="#instrucoes-imediatas" title="Permanent link">&para;</a></h2>
+<h3 id="por-que-existem">Por que existem<a class="headerlink" href="#por-que-existem" title="Permanent link">&para;</a></h3>
+<p>Uma demora excessiva na varredura do programa principal pode fazer as saídas atuarem mais devagar que o necessário. A atualização crítica de E/S, com instruções de entrada e de saída imediatas, evita essa situação (PETRUZELLA, 2014).</p>
+<h3 id="iin-e-iot-no-plc-5">IIN e IOT no PLC-5<a class="headerlink" href="#iin-e-iot-no-plc-5" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>IIN (entrada imediata):</strong> instrução de saída que, quando habilitada, atualiza uma palavra de bits da imagem de entrada antes da próxima atualização regular. Para entradas no chassi local, a varredura do programa é interrompida enquanto as entradas do grupo de E/S endereçado são examinadas. O endereço traz só o número do rack e do grupo, sem número de arquivo. O manual manda colocar o degrau da IIN <strong>imediatamente antes</strong> dos degraus que examinam os bits críticos (ROCKWELL AUTOMATION, 1998).</li>
+<li><strong>IOT (saída imediata):</strong> instrução de saída que, quando habilitada, atualiza um grupo de E/S de saídas antes da próxima atualização normal da imagem de saída. Seu degrau vai <strong>imediatamente depois</strong> dos degraus que controlam os bits críticos de saída (ROCKWELL AUTOMATION, 1998).</li>
+</ul>
+<p>Petruzella (2014) descreve o mesmo funcionamento. A IOT é uma versão especial da instrução de energização de saída. A palavra da imagem de saída é atualizada primeiro e depois transferida para a saída do circuito real. A IIN funciona melhor se a instrução do dispositivo crítico estiver no meio ou perto do fim do programa, porque a varredura da E/S já ocorreu naquele ponto. Embora a IIN acelere a atualização dos bits, o tempo da interrupção <strong>aumenta o tempo de varredura total</strong> (PETRUZELLA, 2014).</p>
+<h3 id="iim-e-iom-no-slc-500">IIM e IOM no SLC 500<a class="headerlink" href="#iim-e-iom-no-slc-500" title="Permanent link">&para;</a></h3>
+<p>No SLC 500, as instruções imediatas com máscara, IIM e IOM, permitem escolher quais dos 16 bits são copiados do módulo de entrada ou para o módulo de saída. Por exemplo, uma IIM com máscara <code>000Fh</code> deixa passar apenas os quatro bits menos significativos para o registro de entrada (PETRUZELLA, 2014).</p>
+<h3 id="iot-no-logix">IOT no Logix<a class="headerlink" href="#iot-no-logix" title="Permanent link">&para;</a></h3>
+<p>Na ajuda do Studio 5000 (versão 38.00), a IOT atualiza imediatamente os dados de saída especificados, que podem ser a tag de saída de um módulo de E/S ou uma <em>produced tag</em>. A conexão com o módulo precisa estar aberta para a instrução executar (ROCKWELL AUTOMATION, [s. d.]t). A instrução:</p>
+<ul>
+<li><strong>substitui o RPI</strong> da conexão de saída e envia dados novos pela conexão, reiniciando o temporizador do RPI (ROCKWELL AUTOMATION, [s. d.]t);</li>
+<li>existe em Ladder e em ST (<code>IOT (output_tag)</code>), mas <strong>não em FBD</strong> (ROCKWELL AUTOMATION, [s. d.]t);</li>
+<li>em uma <em>produced tag</em>, também envia o gatilho de evento ao controlador consumidor (ROCKWELL AUTOMATION, [s. d.]t);</li>
+<li>não funciona corretamente em sistemas ControlLogix com redundância e não deve ser usada neles (ROCKWELL AUTOMATION, [s. d.]t).</li>
+</ul>
+<h3 id="bobina-imediata-no-weg-wlp">Bobina imediata no WEG WLP<a class="headerlink" href="#bobina-imediata-no-weg-wlp" title="Permanent link">&para;</a></h3>
+<p>A bobina imediata do WLP grava a saída digital no momento da execução da instrução, ao contrário da bobina normal, que grava só no fim do ciclo (WEG, 2016). Ela aparece na página de <a href="../contatos-e-bobinas/">contatos e bobinas</a>.</p>
+<h3 id="exemplo-1-ler-e-escrever-na-hora-certa-plc-5">Exemplo 1: ler e escrever na hora certa (PLC-5)<a class="headerlink" href="#exemplo-1-ler-e-escrever-na-hora-certa-plc-5" title="Permanent link">&para;</a></h3>
+<p>Um sensor crítico é lido imediatamente antes da lógica que o examina, e a saída resultante é atualizada logo depois. Os endereços são fictícios, e o diagrama é original.</p>
+<div class="highlight"><pre><span></span><code> |   (sempre verdadeiro)                          IIN       |
+ +--------------------------------------------( 01 )-------+   rack 0, grupo 1
+ |   I:001/03                                     O:002/05  |
+ +----] [---------------------------------------( )--------+
+ |   (sempre verdadeiro)                          IOT       |
+ +--------------------------------------------( 02 )-------+   rack 0, grupo 2
+</code></pre></div>
+<p>A IIN vem imediatamente antes do degrau que examina <code>I:001/03</code>, e a IOT vem imediatamente depois do degrau que energiza <code>O:002/05</code>, como o manual recomenda (ROCKWELL AUTOMATION, 1998).</p>
+<h2 id="forcamento-de-es">Forçamento de E/S<a class="headerlink" href="#forcamento-de-es" title="Permanent link">&para;</a></h2>
+<h3 id="para-que-serve">Para que serve<a class="headerlink" href="#para-que-serve" title="Permanent link">&para;</a></h3>
+<p>O forçamento permite que a máquina ou o processo continue funcionando até que a falha no dispositivo externo seja reparada. Também serve na preparação de partida e na verificação de defeitos, para estimular partes do programa que ainda não foram implementadas (PETRUZELLA, 2014).</p>
+<p>Segundo Bolton (2015), o forçamento sobrescreve a condição de uma entrada ou saída, o que permite testar a operação das E/S e se elas estão corretamente ligadas ao CLP. Hanssen (2015) observa que a execução controlada do programa, combinada com o forçamento de variáveis a valores e estados desejados, facilita encontrar erros de lógica.</p>
+<h3 id="forcar-entrada-e-forcar-saida-sao-coisas-diferentes">Forçar entrada e forçar saída são coisas diferentes<a class="headerlink" href="#forcar-entrada-e-forcar-saida-sao-coisas-diferentes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Forçar uma entrada</th>
+<th>Forçar uma saída</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>O que muda</strong></td>
+<td>O bit da tabela de imagem de entrada (PETRUZELLA, 2014).</td>
+<td>Apenas o terminal de saída (PETRUZELLA, 2014).</td>
+</tr>
+<tr>
+<td><strong>Efeito no programa</strong></td>
+<td>Afeta todas as partes do programa que usam esse bit. O processador ignora o estado real da chave e executa como se ela estivesse no estado forçado (PETRUZELLA, 2014).</td>
+<td>Os bits da imagem de saída não são afetados, então o programa <strong>não</strong> é afetado. A saída física ignora a lógica (PETRUZELLA, 2014).</td>
+</tr>
+<tr>
+<td><strong>Quando ocorre</strong></td>
+<td>Logo após a varredura da entrada (PETRUZELLA, 2014).</td>
+<td>Pouco antes da atualização da imagem de saída (PETRUZELLA, 2014).</td>
+</tr>
+</tbody>
+</table>
+<p>No Logix, forçar uma entrada <strong>substitui o valor recebido pelo controlador</strong>, sem afetar o valor visto por outros controladores que monitoram o mesmo módulo. Forçar uma saída substitui a lógica do módulo de saída físico, e outros controladores em modo apenas de escuta enxergam o valor forçado. Os forçamentos só podem ser habilitados ou desabilitados <strong>em nível de controlador</strong>, e não por módulo, tag ou elemento (ROCKWELL AUTOMATION, [s. d.]s).</p>
+<h3 id="forcamento-em-outras-plataformas">Forçamento em outras plataformas<a class="headerlink" href="#forcamento-em-outras-plataformas" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Schneider M241:</strong> o controlador permite forçar o estado de <strong>saídas</strong> selecionadas, para testes, comissionamento e manutenção. Só é possível com o controlador conectado ao software, com o comando <em>Force values</em> no menu <em>Debug</em>. O forçamento substitui todos os outros comandos da saída, independentemente da tarefa em execução. A saída forçada precisa estar em uma tarefa que esteja sendo executada, e um ciclo de energia <strong>apaga</strong> os forçamentos de saída (SCHNEIDER ELECTRIC, 2018).</li>
+<li><strong>Siemens S7-1200:</strong> o forçamento é feito pela tabela de forçamento no menu <em>Watch and Force</em> (BOLTON, 2015). No programa de segurança, o guideline informa que <strong>não é possível forçar F-I/O</strong> (SIEMENS, 2018).</li>
+<li><strong>Mitsubishi FX:</strong> há uma função de E/S forçada acionada pelas teclas do equipamento (BOLTON, 2015).</li>
+<li><strong>WEG WLP:</strong> a janela de forçamento de entradas e saídas está disponível apenas para SoftPLC CFW-11, PLC11-01 e PLC11-02 (WEG, 2016).</li>
+</ul>
+<h3 id="exemplo-2-diagnostico-de-uma-saida-que-nao-liga">Exemplo 2: diagnóstico de uma saída que não liga<a class="headerlink" href="#exemplo-2-diagnostico-de-uma-saida-que-nao-liga" title="Permanent link">&para;</a></h3>
+<p>O programa indica que a saída está ligada, mas o dispositivo de saída não liga. O guia de verificação de defeitos de Petruzella (2014) manda <strong>forçar a saída a ligar</strong>. Se ela não for forçada a ligar, o circuito de saída está danificado. Se for forçada a ligar, o defeito está na lógica ou na programação, e convém conferir a duplicidade de endereços de saída e o comportamento de sub-rotinas, em que as saídas ficam no último estado quando a sub-rotina não executa (PETRUZELLA, 2014).</p>
+<div class="admonition danger">
+<p class="admonition-title">Forçar exige cuidado</p>
+<p>O forçamento, se usado incorretamente, pode ferir operadores e danificar equipamentos. Deve ser usado apenas por profissionais que conheçam completamente o circuito e o processo. Em equipamento rotativo, o comando pode ser extremamente perigoso: um motor desenergizado para manutenção pode ser ligado de repente por alguém que o force. Por isso é exigido um relé mestre de controle do rack de E/S, que permite retirar fisicamente a alimentação (PETRUZELLA, 2014). A maioria dos terminais de programação e CPUs indica visualmente que há forçamento ativo (PETRUZELLA, 2014). Os circuitos de emergência devem ficar fora do controlador (PETRUZELLA, 2014).</p>
+</div>
+<h2 id="equivalencias-entre-plataformas">Equivalências entre plataformas<a class="headerlink" href="#equivalencias-entre-plataformas" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Função</th>
+<th>IEC 61131-3</th>
+<th>Rockwell PLC-5</th>
+<th>Rockwell Logix</th>
+<th>WEG WLP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atualizar entradas na hora</td>
+<td>Não consultado</td>
+<td><code>IIN</code></td>
+<td>Não consultado</td>
+<td>Não encontrado</td>
+</tr>
+<tr>
+<td>Atualizar saídas na hora</td>
+<td>Não consultado</td>
+<td><code>IOT</code></td>
+<td><code>IOT</code></td>
+<td>Bobina imediata</td>
+</tr>
+<tr>
+<td>Imediata com máscara</td>
+<td>Não consultado</td>
+<td>Não consultado (no SLC 500: <code>IIM</code>, <code>IOM</code>)</td>
+<td>Não consultado</td>
+<td>Não encontrado</td>
+</tr>
+<tr>
+<td>Forçar entradas e saídas</td>
+<td>Não consultado</td>
+<td>Não consultado (no SLC 500, pelo dispositivo de programação)</td>
+<td>Pelo comando <em>Force</em></td>
+<td>Janela <em>Force Inputs/Outputs</em>, em alguns hardwares</td>
+</tr>
+</tbody>
+</table>
+<p>Fontes: PLC-5 e SLC 500 (ROCKWELL AUTOMATION, 1998; PETRUZELLA, 2014); Logix (ROCKWELL AUTOMATION, [s. d.]s; ROCKWELL AUTOMATION, [s. d.]t); WLP (WEG, 2016). <strong>Siemens e Schneider:</strong> ver <a href="../siemens-e-schneider/">equivalências</a>. As fontes encontradas sobre acesso direto à periferia nos CLPs da Siemens eram páginas de terceiros, sem fonte oficial verificável, e foram descartadas.</p>
+<h2 id="atualizacoes-e-comparacao-com-versoes-mais-recentes">Atualizações e comparação com versões mais recentes<a class="headerlink" href="#atualizacoes-e-comparacao-com-versoes-mais-recentes" title="Permanent link">&para;</a></h2>
+<p>Consulta em 21 nov. 2026.</p>
+<table>
+<thead>
+<tr>
+<th>Fonte citada</th>
+<th>Versão mais recente encontrada</th>
+<th>Mudança relevante ou observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rockwell, manual do PLC-5 (1998)</td>
+<td>Ajuda do Studio 5000 Logix Designer, versão 38.00 (ROCKWELL AUTOMATION, [s. d.]s; ROCKWELL AUTOMATION, [s. d.]t).</td>
+<td>A IOT deixou de atualizar um grupo de E/S por rack e grupo e passou a agir sobre a <strong>conexão</strong> do módulo, substituindo o RPI. Ela não existe em FBD e não deve ser usada em ControlLogix redundante. No Logix, o forçamento é aplicado a membros de tags de E/S, com habilitação em nível de controlador (ROCKWELL AUTOMATION, [s. d.]s; ROCKWELL AUTOMATION, [s. d.]t).</td>
+</tr>
+<tr>
+<td>Schneider, Programming Guide EIO0000001432.07 (03/2018)</td>
+<td>EIO0000003059, versão 10, de 1 abr. 2026 (SCHNEIDER ELECTRIC, 2026).</td>
+<td>Não abri o PDF da versão 10. Confira se o comportamento do forçamento de saídas continua o mesmo.</td>
+</tr>
+<tr>
+<td>WEG, WLP V10.00 (06/2016)</td>
+<td>Não encontrei manual do WLP posterior.</td>
+<td>Nenhuma mudança verificada (WEG, 2016).</td>
+</tr>
+<tr>
+<td>Siemens, Programming Guideline V1.6 (12/2018)</td>
+<td>Não encontrei versão posterior do guideline.</td>
+<td>Confira na ajuda do TIA Portal em uso.</td>
+</tr>
+<tr>
+<td>Bolton (2015), Hanssen (2015) e Petruzella (2014)</td>
+<td>Bolton: 6ª edição é a mais recente segundo a Elsevier (ELSEVIER, 2015).</td>
+<td>Não verifiquei edições posteriores de Hanssen e Petruzella.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="erros-comuns">Erros comuns<a class="headerlink" href="#erros-comuns" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Usar IIN e IOT em excesso. Cada uma interrompe a varredura e aumenta o tempo total (PETRUZELLA, 2014).</li>
+<li>Colocar a IIN longe dos degraus que examinam o bit crítico, ou a IOT longe dos degraus que o controlam (ROCKWELL AUTOMATION, 1998).</li>
+<li>Usar IOT em ControlLogix redundante, ou com a conexão do módulo fechada (ROCKWELL AUTOMATION, [s. d.]t).</li>
+<li>Confundir forçar uma entrada com forçar uma saída. A primeira afeta todo o programa, e a segunda só o terminal físico (PETRUZELLA, 2014).</li>
+<li>Forçar uma saída em uma tarefa que não está executando. No M241, o forçamento não tem efeito até a tarefa executar (SCHNEIDER ELECTRIC, 2018).</li>
+<li>Esquecer um forçamento ativo. No M241, ao sair do software é possível manter os forçamentos, que continuam até um novo download ou um comando de reset (SCHNEIDER ELECTRIC, 2018). No Logix, a barra <em>Online</em> indica que existem forçamentos (ROCKWELL AUTOMATION, [s. d.]s).</li>
+<li>Forçar em máquina com equipamento rotativo sem o relé mestre de controle do rack de E/S (PETRUZELLA, 2014).</li>
+<li>Tentar forçar F-I/O em um programa de segurança Siemens (SIEMENS, 2018).</li>
+<li>Tratar o forçamento como solução definitiva. Ele serve para continuar operando até a falha ser reparada, e para testes (PETRUZELLA, 2014).</li>
+</ul>
+<h2 id="exercicios">Exercícios<a class="headerlink" href="#exercicios" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p>A entrada <code>I:1/3</code> está forçada a ligar, mas a chave física está desligada. O que o programa enxerga?</p>
+<details class="note">
+<summary>Resposta</summary>
+<p>O programa executa como se a chave estivesse fechada, porque o processador ignora o estado real e usa o estado forçado (PETRUZELLA, 2014).</p>
+</details>
+</li>
+<li>
+<p>A saída <code>O:2/5</code> é forçada a ligar, mas a lógica do programa a mantém desligada. O que acontece com o bit da imagem de saída e com o programa?</p>
+<details class="note">
+<summary>Resposta</summary>
+<p>O terminal físico liga, mas o bit da imagem de saída não é afetado, então o programa não é afetado (PETRUZELLA, 2014).</p>
+</details>
+</li>
+<li>
+<p>Uma IIM tem máscara <code>000Fh</code>. Quais bits da palavra de entrada chegam ao registro?</p>
+<details class="note">
+<summary>Resposta</summary>
+<p>Os quatro bits menos significativos (PETRUZELLA, 2014).</p>
+</details>
+</li>
+<li>
+<p>No M241, uma saída forçada fica em uma tarefa por evento que ainda não executou. Qual é o efeito?</p>
+<details class="note">
+<summary>Resposta</summary>
+<p>Nenhum, até que a tarefa atrasada execute, quando o forçamento passa a valer (SCHNEIDER ELECTRIC, 2018).</p>
+</details>
+</li>
+<li>
+<p>A saída não liga embora o programa indique que ela está ligada. Descreva o uso do forçamento no diagnóstico.</p>
+<details class="note">
+<summary>Resposta</summary>
+<p>Force a saída a ligar. Se ela não ligar, o circuito de saída está danificado. Se ligar, o defeito está na lógica ou na programação (PETRUZELLA, 2014).</p>
+</details>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Status de validação</p>
+<p>Esta página não traz código executável. O diagrama do Exemplo 1 é original e ilustrativo, com endereços fictícios.</p>
+</div>
+<p>Fontes: ver <a href="../../99-referencias/">Referências</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
+        
+          
+          <a href="../deslocamento-e-sequenciadores/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Deslocamento e sequenciadores">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Deslocamento e sequenciadores
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../siemens-e-schneider/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Siemens e Schneider">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Próximo
+              </span>
+              <div class="md-ellipsis">
+                Siemens e Schneider
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

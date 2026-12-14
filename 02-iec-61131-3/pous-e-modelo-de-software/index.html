@@ -1,0 +1,1483 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Guia técnico de controladores lógicos programáveis e automação industrial">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>POUs e modelo de software - Guia Prático de CLP</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/abnt.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#pous-e-modelo-de-software" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="Guia Prático de CLP" class="md-header__button md-logo" aria-label="Guia Prático de CLP" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Guia Prático de CLP
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              POUs e modelo de software
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Guia Prático de CLP" class="md-nav__button md-logo" aria-label="Guia Prático de CLP" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Guia Prático de CLP
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Fundamentos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-fundamentos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-fundamentos/arquitetura-do-clp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitetura de um CLP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-fundamentos/entradas-e-saidas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entradas e saídas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-fundamentos/enderecamento-e-imagem-de-processo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Endereçamento e imagem de processo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-fundamentos/ciclo-de-varredura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ciclo de varredura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. IEC 61131-3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Ladder (LD)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3. Ladder (LD)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-ladder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-ladder/contatos-e-bobinas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contatos e bobinas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-ladder/temporizadores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Temporizadores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-ladder/contadores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contadores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-ladder/comparacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-ladder/matematica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matemática
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-ladder/transferencia-e-conversao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transferência e conversão de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-ladder/fluxo-do-programa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fluxo do programa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-ladder/deslocamento-e-sequenciadores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deslocamento e sequenciadores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-ladder/imediatas-e-forcamento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Imediatas e forçamento de E/S
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-ladder/siemens-e-schneider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Siemens e Schneider
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-fbd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. FBD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-logica-sequenciamento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Lógica e sequenciamento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-acionamentos-movimento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Acionamentos e movimento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-instrumentacao-processo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Instrumentação e processo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08-comunicacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Comunicação e integração
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09-ihm-scada/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. IHM e SCADA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10-boas-praticas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Boas práticas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../99-referencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Referências
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#o-que-e-e-quando-usar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O que é e quando usar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modelo-de-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modelo de software
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#os-tres-tipos-de-pou" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Os três tipos de POU
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Os três tipos de POU">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#blocos-de-funcao-padrao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blocos de função padrão
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#instancia-de-bloco-de-funcao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instância de bloco de função
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemplo-funcao-bloco-e-programa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemplo: função, bloco e programa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#em-outras-plataformas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Em outras plataformas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#atualizacoes-e-comparacao-com-versoes-mais-recentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atualizações e comparação com versões mais recentes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erros-comuns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erros comuns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercícios
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="pous-e-modelo-de-software">POUs e modelo de software<a class="headerlink" href="#pous-e-modelo-de-software" title="Permanent link">&para;</a></h1>
+<h2 id="o-que-e-e-quando-usar">O que é e quando usar<a class="headerlink" href="#o-que-e-e-quando-usar" title="Permanent link">&para;</a></h2>
+<p>A norma organiza um projeto em <strong>unidades de organização de programa</strong>, as POUs, que são partes estruturais e bem definidas da aplicação (HANSSEN, 2015). Há quatro tipos: <strong>função</strong>, <strong>bloco de função</strong> (FB), <strong>programa</strong> e <strong>classe</strong> (HANSSEN, 2015). Uma aplicação tem, no mínimo, uma POU do tipo programa. Esse programa costuma chamar funções, para cálculo, conversão e comparação, e blocos de função, como contadores e temporizadores (HANSSEN, 2015).</p>
+<p>Todos os ambientes de desenvolvimento trazem funções e blocos de função prontos. A norma define vários, os fabricantes costumam oferecer muitos outros, e também é possível criar os seus (HANSSEN, 2015).</p>
+<h2 id="modelo-de-software">Modelo de software<a class="headerlink" href="#modelo-de-software" title="Permanent link">&para;</a></h2>
+<p>A norma descreve um modelo com elementos programados nas linguagens da própria norma, que são os <strong>programas</strong> e os <strong>blocos de função</strong>, e elementos de <strong>configuração</strong>, que servem para instalar os programas em um sistema: configurações, recursos, tarefas, variáveis globais, caminhos de acesso e inicializações específicas de instância (INTERNATIONAL ELECTROTECHNICAL COMMISSION, 2003).</p>
+<pre class="mermaid"><code>flowchart TB
+    C["CONFIGURAÇÃO&lt;br/&gt;(o sistema CLP)"] --&gt; R1["RECURSO"]
+    C --&gt; R2["RECURSO"]
+    R1 --&gt; T1["TAREFA"]
+    R1 --&gt; T2["TAREFA"]
+    T1 --&gt; P1["PROGRAMA"]
+    T2 --&gt; P2["PROGRAMA"]
+    P1 --&gt; F1["Blocos de função"]</code></pre>
+<ul>
+<li><strong>Configuração:</strong> corresponde a um sistema de controlador programável. Contém um ou mais recursos (INTERNATIONAL ELECTROTECHNICAL COMMISSION, 2003).</li>
+<li><strong>Recurso:</strong> corresponde a uma função de processamento de sinais, com suas interfaces com o operador, os sensores e os atuadores, se houver. Contém um ou mais programas, executados sob o controle de zero ou mais tarefas (INTERNATIONAL ELECTROTECHNICAL COMMISSION, 2003).</li>
+<li><strong>Tarefa:</strong> define quando um programa roda. Os modos cíclico, livre e por evento estão no <a href="../../01-fundamentos/ciclo-de-varredura/">ciclo de varredura</a> (HANSSEN, 2015).</li>
+<li><strong>Programa:</strong> pode conter zero ou mais blocos de função e outros elementos da norma (INTERNATIONAL ELECTROTECHNICAL COMMISSION, 2003).</li>
+</ul>
+<p>Iniciar uma configuração inicializa as suas variáveis globais e depois inicia todos os recursos. Iniciar um recurso inicializa as suas variáveis e depois habilita as suas tarefas (INTERNATIONAL ELECTROTECHNICAL COMMISSION, 2003). Em uma configuração com um só recurso, o recurso não precisa ser representado explicitamente (INTERNATIONAL ELECTROTECHNICAL COMMISSION, 2003).</p>
+<h2 id="os-tres-tipos-de-pou">Os três tipos de POU<a class="headerlink" href="#os-tres-tipos-de-pou" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Função</th>
+<th>Bloco de função</th>
+<th>Programa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Memória interna</strong></td>
+<td>Não tem (HANSSEN, 2015).</td>
+<td>Pode ter. O resultado depende dos argumentos e das variáveis internas do bloco (HANSSEN, 2015).</td>
+<td>Pode ter, como as variáveis do bloco (HANSSEN, 2015).</td>
+</tr>
+<tr>
+<td><strong>Resultado</strong></td>
+<td>Devolve um valor de retorno, ou um vetor de valores (HANSSEN, 2015).</td>
+<td>Guarda o resultado em variáveis de saída próprias, então pode ter mais de uma saída (HANSSEN, 2015).</td>
+<td>Mesma declaração do bloco de função (HANSSEN, 2015).</td>
+</tr>
+<tr>
+<td><strong>Chamadas repetidas com os mesmos argumentos</strong></td>
+<td>Dão o mesmo resultado, pois a função não tem memória (HANSSEN, 2015).</td>
+<td>Não necessariamente (HANSSEN, 2015).</td>
+<td>Não consultado.</td>
+</tr>
+<tr>
+<td><strong>Palavras-chave</strong></td>
+<td><code>FUNCTION</code> e <code>END_FUNCTION</code></td>
+<td><code>FUNCTION_BLOCK</code> e <code>END_FUNCTION_BLOCK</code></td>
+<td><code>PROGRAM</code> e <code>END_PROGRAM</code> (HANSSEN, 2015)</td>
+</tr>
+<tr>
+<td><strong>Nível estrutural</strong></td>
+<td>Chamada a partir de uma POU (HANSSEN, 2015).</td>
+<td>Abaixo do programa, que o chama (HANSSEN, 2015).</td>
+<td>Nível mais alto que os blocos de função (HANSSEN, 2015).</td>
+</tr>
+</tbody>
+</table>
+<p>A declaração e o uso do programa são idênticos aos do bloco de função, e a diferença principal é o nível estrutural mais alto do programa (HANSSEN, 2015). Hanssen (2015) cita a definição da norma: um programa é o conjunto lógico de todos os elementos de linguagem e construções necessários ao processamento de sinais para controlar uma máquina ou processo.</p>
+<h3 id="blocos-de-funcao-padrao">Blocos de função padrão<a class="headerlink" href="#blocos-de-funcao-padrao" title="Permanent link">&para;</a></h3>
+<p>A norma define blocos de função que cobrem as operações básicas de um CLP (HANSSEN, 2015):</p>
+<ul>
+<li>detecção de borda: <code>R_TRIG</code> e <code>F_TRIG</code>;</li>
+<li>biestável: <code>SR</code> e <code>RS</code>;</li>
+<li>temporizador: <code>TON</code>, <code>TOF</code> e <code>TP</code>;</li>
+<li>contador: <code>CTU</code>, <code>CTD</code> e <code>CTUD</code>.</li>
+</ul>
+<p>Ver <a href="../../03-ladder/contatos-e-bobinas/">contatos e bobinas</a>, <a href="../../03-ladder/temporizadores/">temporizadores</a> e <a href="../../03-ladder/contadores/">contadores</a>.</p>
+<h3 id="instancia-de-bloco-de-funcao">Instância de bloco de função<a class="headerlink" href="#instancia-de-bloco-de-funcao" title="Permanent link">&para;</a></h3>
+<p>Cada uso de um bloco de função exige uma <strong>instância</strong>, declarada como uma variável cujo tipo é o do bloco. A instância guarda a memória interna daquela chamada (HANSSEN, 2015). Ver <a href="../../03-ladder/fluxo-do-programa/">fluxo do programa</a> e <a href="../../03-ladder/temporizadores/">temporizadores</a>.</p>
+<h2 id="exemplo-funcao-bloco-e-programa">Exemplo: função, bloco e programa<a class="headerlink" href="#exemplo-funcao-bloco-e-programa" title="Permanent link">&para;</a></h2>
+<p><strong>Função.</strong> Calcula a média de dois valores e devolve o resultado no próprio nome da função. O exemplo é original, em ST.</p>
+<div class="highlight"><pre><span></span><code><span class="k">FUNCTION</span><span class="w"> </span><span class="nf">Media2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">REAL</span>
+<span class="n">VAR_INPUT</span>
+<span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">REAL</span><span class="o">;</span>
+<span class="w">    </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">REAL</span><span class="o">;</span>
+<span class="n">END_VAR</span>
+
+<span class="n">Media2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">2.0</span><span class="o">;</span>
+<span class="n">END_FUNCTION</span>
+</code></pre></div>
+<p><strong>Bloco de função.</strong> Reaproveita a lógica de uma bomba. Cada bomba tem a sua instância.</p>
+<div class="highlight"><pre><span></span><code><span class="n">FUNCTION_BLOCK</span><span class="w"> </span><span class="n">ControleBomba</span>
+<span class="n">VAR_INPUT</span>
+<span class="w">    </span><span class="n">comando</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">BOOL</span><span class="o">;</span>
+<span class="w">    </span><span class="n">falha</span><span class="w">   </span><span class="o">:</span><span class="w"> </span><span class="kt">BOOL</span><span class="o">;</span>
+<span class="n">END_VAR</span>
+<span class="n">VAR_OUTPUT</span>
+<span class="w">    </span><span class="n">ligada</span><span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="kt">BOOL</span><span class="o">;</span>
+<span class="n">END_VAR</span>
+
+<span class="n">ligada</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">comando</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="n">falha</span><span class="o">;</span>
+<span class="n">END_FUNCTION_BLOCK</span>
+</code></pre></div>
+<p><strong>Programa.</strong> Declara as instâncias e chama a função e os blocos.</p>
+<div class="highlight"><pre><span></span><code><span class="k">PROGRAM</span><span class="w"> </span><span class="n">Principal</span>
+<span class="k">VAR</span>
+<span class="w">    </span><span class="n">bomba1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ControleBomba</span><span class="o">;</span>
+<span class="w">    </span><span class="n">bomba2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ControleBomba</span><span class="o">;</span>
+<span class="w">    </span><span class="n">media</span><span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="kt">REAL</span><span class="o">;</span>
+<span class="n">END_VAR</span>
+
+<span class="n">bomba1</span><span class="p">(</span><span class="n">comando</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">cmd_b1</span><span class="o">,</span><span class="w"> </span><span class="n">falha</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">falha_b1</span><span class="p">)</span><span class="o">;</span>
+<span class="n">bomba2</span><span class="p">(</span><span class="n">comando</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">cmd_b2</span><span class="o">,</span><span class="w"> </span><span class="n">falha</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">falha_b2</span><span class="p">)</span><span class="o">;</span>
+<span class="n">media</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Media2</span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">leitura1</span><span class="o">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">leitura2</span><span class="p">)</span><span class="o">;</span>
+<span class="n">END_PROGRAM</span>
+</code></pre></div>
+<p>Os nomes <code>cmd_b1</code>, <code>falha_b1</code>, <code>cmd_b2</code>, <code>falha_b2</code>, <code>leitura1</code> e <code>leitura2</code> são variáveis declaradas em outro ponto.</p>
+<h2 id="em-outras-plataformas">Em outras plataformas<a class="headerlink" href="#em-outras-plataformas" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Siemens S7-1200:</strong> o programa é organizado em blocos de organização (OB), funções (FC), blocos de função (FB) e blocos de dados (DB). O OB de ciclo de programa é chamado pelo sistema operacional a cada ciclo, e vários OBs de ciclo executam na ordem de seus números. Uma FC não tem bloco de dados de instância, e um FB usa um bloco de dados de instância (SIEMENS, 2024c, seção 8.3). Ver <a href="../../03-ladder/fluxo-do-programa/">fluxo do programa</a>.</li>
+<li><strong>Schneider (Machine Expert):</strong> o guia define a POU e acrescenta orientação a objetos, com métodos e as palavras <code>EXTENDS</code> e <code>IMPLEMENTS</code> (SCHNEIDER ELECTRIC, 2019b). No M241, as POUs de uma tarefa são executadas na ordem em que aparecem na lista (SCHNEIDER ELECTRIC, 2018).</li>
+<li><strong>CODESYS:</strong> o programa principal costuma se chamar <code>PLC_PRG</code> (HANSSEN, 2015).</li>
+</ul>
+<h2 id="atualizacoes-e-comparacao-com-versoes-mais-recentes">Atualizações e comparação com versões mais recentes<a class="headerlink" href="#atualizacoes-e-comparacao-com-versoes-mais-recentes" title="Permanent link">&para;</a></h2>
+<p>Consulta em 21 nov. 2026.</p>
+<table>
+<thead>
+<tr>
+<th>Fonte citada</th>
+<th>Versão mais recente encontrada</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IEC 61131-3, 2ª edição (2003)</td>
+<td>3ª edição (2013) e 4ª edição (2025) (INTERNATIONAL ELECTROTECHNICAL COMMISSION, 2013; INTERNATIONAL ELECTROTECHNICAL COMMISSION, 2025).</td>
+<td>A 3ª edição trouxe classes, blocos de função orientados a objetos, métodos, interfaces e espaços de nomes (PLCOPEN, [s. d.]). Hanssen cita a classe como um quarto tipo de POU, que o CODESYS não implementava (HANSSEN, 2015). Não li o texto pago para conferir cada regra.</td>
+</tr>
+<tr>
+<td>Schneider, guia do Machine Expert (12/2019)</td>
+<td>Ajuda das versões 2.1 e 2.2 (SCHNEIDER ELECTRIC, 2022).</td>
+<td>O guia de 2019 é da versão 1.2, e não comparei com as versões 2.x.</td>
+</tr>
+<tr>
+<td>Siemens, manual do S7-1200 V4.7 (12/2024)</td>
+<td>Não encontrei versão posterior além da ajuda V21 do TIA Portal.</td>
+<td>Não comparei com a V21.</td>
+</tr>
+<tr>
+<td>Hanssen (2015)</td>
+<td>Não verifiquei edições posteriores.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="erros-comuns">Erros comuns<a class="headerlink" href="#erros-comuns" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Usar uma função para guardar um estado entre chamadas. A função não tem memória interna, então o estado precisa estar em um bloco de função (HANSSEN, 2015).</li>
+<li>Esquecer a instância e chamar um bloco de função como se fosse uma função. O resultado fica na variável de saída da instância, e não é devolvido pela chamada (HANSSEN, 2015).</li>
+<li>Compartilhar a mesma instância de temporizador em mais de um ponto. Cada uso exige a sua instância (HANSSEN, 2015).</li>
+<li>Supor que <code>PROGRAM</code> e <code>FUNCTION_BLOCK</code> têm sintaxes diferentes. A declaração é a mesma, e muda o nível estrutural (HANSSEN, 2015).</li>
+</ul>
+<h2 id="exercicios">Exercícios<a class="headerlink" href="#exercicios" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p>Quais são os quatro tipos de POU da norma?</p>
+<details class="note">
+<summary>Resposta</summary>
+<p>Função, bloco de função, programa e classe (HANSSEN, 2015).</p>
+</details>
+</li>
+<li>
+<p>Por que um temporizador <code>TON</code> precisa ser um bloco de função e não uma função?</p>
+<details class="note">
+<summary>Resposta</summary>
+<p>Porque o resultado depende do tempo já contado, que é uma memória interna. Funções não têm memória, e os blocos de função têm (HANSSEN, 2015).</p>
+</details>
+</li>
+<li>
+<p>Em uma configuração, o que um recurso contém?</p>
+<details class="note">
+<summary>Resposta</summary>
+<p>Um ou mais programas, executados sob o controle de zero ou mais tarefas (INTERNATIONAL ELECTROTECHNICAL COMMISSION, 2003).</p>
+</details>
+</li>
+<li>
+<p>No S7-1200, qual é a diferença entre uma FC e um FB?</p>
+<details class="note">
+<summary>Resposta</summary>
+<p>A FC não tem bloco de dados de instância, e o FB usa um (SIEMENS, 2024c, seção 8.3).</p>
+</details>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Status de validação</p>
+<p>Os trechos de código seguem a sintaxe da norma e não foram testados em uma plataforma. Os exemplos são originais.</p>
+</div>
+<p>Fontes: ver <a href="../../99-referencias/">Referências</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

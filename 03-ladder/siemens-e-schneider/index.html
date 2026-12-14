@@ -1,0 +1,1802 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Guia técnico de controladores lógicos programáveis e automação industrial">
+      
+      
+      
+      
+        <link rel="prev" href="../imediatas-e-forcamento/">
+      
+      
+        <link rel="next" href="../../04-fbd/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Siemens e Schneider - Guia Prático de CLP</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/abnt.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#siemens-e-schneider-equivalencias" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="Guia Prático de CLP" class="md-header__button md-logo" aria-label="Guia Prático de CLP" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Guia Prático de CLP
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Siemens e Schneider
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Guia Prático de CLP" class="md-nav__button md-logo" aria-label="Guia Prático de CLP" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Guia Prático de CLP
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. Fundamentos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-fundamentos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-fundamentos/arquitetura-do-clp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitetura de um CLP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-fundamentos/entradas-e-saidas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entradas e saídas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-fundamentos/enderecamento-e-imagem-de-processo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Endereçamento e imagem de processo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-fundamentos/ciclo-de-varredura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ciclo de varredura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-iec-61131-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. IEC 61131-3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Ladder (LD)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3. Ladder (LD)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contatos-e-bobinas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contatos e bobinas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../temporizadores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Temporizadores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contadores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contadores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../comparacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../matematica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matemática
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transferencia-e-conversao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transferência e conversão de dados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fluxo-do-programa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fluxo do programa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deslocamento-e-sequenciadores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deslocamento e sequenciadores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../imediatas-e-forcamento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Imediatas e forçamento de E/S
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Siemens e Schneider
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Siemens e Schneider
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#escopo-e-fontes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Escopo e fontes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instrucoes-equivalentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instruções equivalentes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diferencas-comprovadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diferenças comprovadas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diferenças comprovadas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#biestaveis-o-nome-engana" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Biestáveis: o nome engana
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#temporizadores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Temporizadores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#contadores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contadores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comparacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#matematica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matemática
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transferencia-e-conversao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transferência e conversão
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saltos-retorno-e-tempo-de-ciclo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saltos, retorno e tempo de ciclo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deslocamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deslocamento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acesso-imediato-a-es" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acesso imediato à E/S
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forcamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forçamento
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#o-que-ficou-sem-verificacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O que ficou sem verificação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#atualizacoes-e-comparacao-com-versoes-mais-recentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atualizações e comparação com versões mais recentes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-fbd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. FBD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-logica-sequenciamento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Lógica e sequenciamento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-acionamentos-movimento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Acionamentos e movimento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-instrumentacao-processo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Instrumentação e processo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08-comunicacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Comunicação e integração
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09-ihm-scada/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. IHM e SCADA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10-boas-praticas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Boas práticas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../99-referencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Referências
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#escopo-e-fontes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Escopo e fontes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instrucoes-equivalentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instruções equivalentes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diferencas-comprovadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diferenças comprovadas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diferenças comprovadas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#biestaveis-o-nome-engana" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Biestáveis: o nome engana
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#temporizadores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Temporizadores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#contadores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contadores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comparacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#matematica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matemática
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transferencia-e-conversao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transferência e conversão
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saltos-retorno-e-tempo-de-ciclo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saltos, retorno e tempo de ciclo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deslocamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deslocamento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acesso-imediato-a-es" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acesso imediato à E/S
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forcamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forçamento
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#o-que-ficou-sem-verificacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O que ficou sem verificação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#atualizacoes-e-comparacao-com-versoes-mais-recentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atualizações e comparação com versões mais recentes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="siemens-e-schneider-equivalencias">Siemens e Schneider: equivalências<a class="headerlink" href="#siemens-e-schneider-equivalencias" title="Permanent link">&para;</a></h1>
+<p>Esta página reúne o que foi <strong>comprovado nos manuais</strong> sobre os dois fabricantes, para completar as tabelas do capítulo. Cada afirmação traz a fonte e a seção.</p>
+<h2 id="escopo-e-fontes">Escopo e fontes<a class="headerlink" href="#escopo-e-fontes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Siemens S7-1200:</strong> manual do sistema, V4.7, 12/2024, A5E02486680-AQ (SIEMENS, 2024c). É o manual que traz o conjunto de instruções, o forçamento e o acesso à periferia.</li>
+<li><strong>Siemens S7-1500:</strong> manual do sistema do S7-1500 e do ET 200MP, 11/2026, A5E03461182-AP (SIEMENS, 2026). É um manual de sistema, sem a lista de instruções. Serve para imagem de processo, acesso direto à E/S e monitoração do ciclo.</li>
+<li><strong>Siemens, programas de segurança:</strong> ajuda do STEP 7 Safety V20, 10/2024 (SIEMENS, 2024a; SIEMENS, 2024b), e o Programming Guideline V1.6, 12/2018 (SIEMENS, 2018).</li>
+<li><strong>Schneider Modicon M241:</strong> guia de programação do EcoStruxure Machine Expert, EIO0000002854, 12/2019 (SCHNEIDER ELECTRIC, 2019b), a ajuda das bibliotecas (SCHNEIDER ELECTRIC, 2019a; SCHNEIDER ELECTRIC, 2022) e o guia do M241 de 2018 (SCHNEIDER ELECTRIC, 2018).</li>
+</ul>
+<p>O guia de 2019 é da versão 1.2 do Machine Expert, e a ajuda mais recente que encontrei é a da versão 2.2. As diferenças entre as duas não foram comparadas.</p>
+<h2 id="instrucoes-equivalentes">Instruções equivalentes<a class="headerlink" href="#instrucoes-equivalentes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Função</th>
+<th>Siemens S7-1200</th>
+<th>Schneider M241 (Machine Expert)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contatos e bobinas</td>
+<td>Contatos NA e NF, bobina e bobina invertida (SIEMENS, 2024c, seção 9.1.1).</td>
+<td>Contato e contato negado, bobina e bobina negada. As bobinas só podem ficar em paralelo (SCHNEIDER ELECTRIC, 2019b, p. 360-361).</td>
+</tr>
+<tr>
+<td>Set e Reset</td>
+<td>Bobinas <code>S</code> e <code>R</code>, <code>SET_BF</code>, <code>RESET_BF</code>, <code>RS</code> e <code>SR</code> (SIEMENS, 2024c, seção 9.1.2).</td>
+<td>Bobinas Set e Reset. O valor não pode ser sobrescrito nessa posição enquanto a aplicação roda (SCHNEIDER ELECTRIC, 2019b, p. 355-356).</td>
+</tr>
+<tr>
+<td>Bordas</td>
+<td>Contatos <code>P</code> e <code>N</code>, bobinas <code>P</code> e <code>N</code> e blocos de borda (SIEMENS, 2024c, seção 9.1.3).</td>
+<td>Contatos de borda de subida e de descida no menu LD (SCHNEIDER ELECTRIC, 2019b, p. 360) e blocos <code>R_TRIG</code> e <code>F_TRIG</code> (SCHNEIDER ELECTRIC, 2019a).</td>
+</tr>
+<tr>
+<td>Temporizadores</td>
+<td><code>TP</code>, <code>TON</code>, <code>TOF</code> e <code>TONR</code>, com bobinas <code>PT</code> e <code>RT</code> (SIEMENS, 2024c, seção 9.2).</td>
+<td><code>TON</code>, <code>TOF</code> e <code>TP</code> (SCHNEIDER ELECTRIC, 2019a).</td>
+</tr>
+<tr>
+<td>Contadores</td>
+<td><code>CTU</code>, <code>CTD</code> e <code>CTUD</code> (SIEMENS, 2024c, seção 9.3).</td>
+<td><code>CTU</code>, <code>CTD</code> e <code>CTUD</code> (SCHNEIDER ELECTRIC, 2019a). Entradas rápidas: biblioteca HSC (SCHNEIDER ELECTRIC, [s. d.]d).</td>
+</tr>
+<tr>
+<td>Comparação</td>
+<td>Relações <code>=</code>, <code>&lt;&gt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>&gt;</code> e <code>&lt;</code>, mais <code>IN_Range</code>, <code>OUT_Range</code>, <code>OK</code> e <code>NOT_OK</code> (SIEMENS, 2024c, seção 9.4).</td>
+<td>Operadores <code>GT</code>, <code>LT</code>, <code>LE</code>, <code>GE</code>, <code>EQ</code> e <code>NE</code> (SCHNEIDER ELECTRIC, 2019b, cap. de operadores).</td>
+</tr>
+<tr>
+<td>Matemática</td>
+<td><code>CALCULATE</code>, <code>ADD</code>, <code>SUB</code>, <code>MUL</code>, <code>DIV</code> e <code>MOD</code> (SIEMENS, 2024c, seção 9.5).</td>
+<td><code>ADD</code>, <code>SUB</code>, <code>MUL</code>, <code>DIV</code> e <code>MOD</code> (SCHNEIDER ELECTRIC, 2019b, cap. de operadores).</td>
+</tr>
+<tr>
+<td>Transferência</td>
+<td><code>MOVE</code>, <code>MOVE_BLK</code>, <code>UMOVE_BLK</code>, <code>FILL_BLK</code> e <code>UFILL_BLK</code> (SIEMENS, 2024c, seção 9.6).</td>
+<td><code>MOVE</code>, que equivale a uma atribuição (SCHNEIDER ELECTRIC, 2019b, p. 806).</td>
+</tr>
+<tr>
+<td>Conversão</td>
+<td><code>CONV</code>, <code>ROUND</code> e <code>TRUNC</code>, com tipos <code>BCD16</code> e <code>BCD32</code> (SIEMENS, 2024c, seção 9.7).</td>
+<td><code>REAL_TO</code>, <code>LREAL_TO</code>, <code>TRUNC</code> e <code>TRUNC_INT</code> (SCHNEIDER ELECTRIC, 2019b, p. 846 e 854).</td>
+</tr>
+<tr>
+<td>Saltos e retorno</td>
+<td><code>JMP</code>, <code>JMPN</code>, rótulo, <code>JMP_LIST</code>, <code>SWITCH</code>, <code>RET</code> e <code>RE_TRIGR</code> (SIEMENS, 2024c, seção 9.8).</td>
+<td>Salto, rótulo e <code>RETURN</code> nas redes FBD, LD e IL (SCHNEIDER ELECTRIC, 2019b, p. 344-347).</td>
+</tr>
+<tr>
+<td><code>EN</code> e <code>ENO</code></td>
+<td>Seção 8.5.4 (SIEMENS, 2024c).</td>
+<td>Elemento <code>Execute</code>, um bloco com <code>EN</code> e <code>ENO</code> que recebe código ST (SCHNEIDER ELECTRIC, 2019b, p. 357).</td>
+</tr>
+<tr>
+<td>Deslocamento e rotação</td>
+<td><code>SHR</code>, <code>SHL</code>, <code>ROR</code> e <code>ROL</code> (SIEMENS, 2024c, seção 9.10).</td>
+<td><code>SHL</code>, <code>SHR</code>, <code>ROL</code> e <code>ROR</code> (SCHNEIDER ELECTRIC, 2019b, p. 814).</td>
+</tr>
+<tr>
+<td>Sequenciador, FIFO e registrador de bits</td>
+<td>Não encontrei no manual do S7-1200.</td>
+<td>Biblioteca <code>TwidoEmulationSupport</code>: <code>FB_FiFo</code>, <code>FB_LiFo</code>, <code>FB_Drum</code> e <code>FB_ShiftBitRegister</code> (SCHNEIDER ELECTRIC, 2019b, capítulo de conversão de projetos).</td>
+</tr>
+<tr>
+<td>Leitura e escrita imediata</td>
+<td>Sufixo <code>:P</code> (SIEMENS, 2024c, seção 9.1.1).</td>
+<td><code>GetImmediateFastInput</code> e <code>PhysicalWriteFastOutputs</code>, só para E/S rápidas (SCHNEIDER ELECTRIC, 2019b, capítulo de conversão de projetos).</td>
+</tr>
+<tr>
+<td>Forçamento</td>
+<td>Tabela de forçamento, sobre endereços <code>I_:P</code> e <code>Q_:P</code> (SIEMENS, 2024c, seção 15.17).</td>
+<td>Forçamento de saídas pelo comando <em>Force values</em> (SCHNEIDER ELECTRIC, 2018) e variáveis implícitas de forçamento para E/S mapeadas (SCHNEIDER ELECTRIC, 2019b, p. 170).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="diferencas-comprovadas">Diferenças comprovadas<a class="headerlink" href="#diferencas-comprovadas" title="Permanent link">&para;</a></h2>
+<h3 id="biestaveis-o-nome-engana">Biestáveis: o nome engana<a class="headerlink" href="#biestaveis-o-nome-engana" title="Permanent link">&para;</a></h3>
+<p>No manual do S7-1200, o <code>RS</code> tem <strong>dominância de set</strong>: com <code>S1</code> e <code>R</code> ativos ao mesmo tempo, a saída fica em 1. O <code>SR</code> tem dominância de reset (SIEMENS, 2024c, seção 9.1.2; SIEMENS, 2024b). Na norma e em Hanssen, é o contrário: o <code>RS</code> domina por reset e o <code>SR</code> por set (HANSSEN, 2015). O mesmo nome tem prioridade oposta, então confira a dominância antes de usar o bloco.</p>
+<h3 id="temporizadores">Temporizadores<a class="headerlink" href="#temporizadores" title="Permanent link">&para;</a></h3>
+<p>Cada temporizador usa uma estrutura de 16 bytes, o tipo <code>IEC_Timer</code>, em um bloco de dados criado automaticamente. PT e ET ficam em milissegundos, como inteiros de 32 bits com sinal (SIEMENS, 2024c, seção 9.2). Pontos que a norma deixa em aberto e a Siemens define:</p>
+<ul>
+<li><strong>Mudar PT com o temporizador rodando</strong> não tem efeito. No TONR, só vale quando o temporizador retoma (SIEMENS, 2024c, seção 9.2). A norma diz que isso depende da implementação (INTERNATIONAL ELECTROTECHNICAL COMMISSION, 2003).</li>
+<li><strong>PT negativo</strong> é tratado como zero (SIEMENS, 2024c, seção 9.2).</li>
+<li><strong>TONR:</strong> acumula o tempo em vários períodos, e só o reset <code>R</code> zera (SIEMENS, 2024c, seção 9.2).</li>
+<li><strong>Bobinas de temporizador</strong> precisam ser a última instrução da rede LAD. As bobinas <code>PT</code> e <code>RT</code> podem ficar no meio da rede (SIEMENS, 2024c, seção 9.2).</li>
+<li><strong>Em um FB</strong>, os temporizadores podem usar bloco de dados multi-instância, e o manual diz que isso reduz o tempo de processamento e o armazenamento (SIEMENS, 2024c, seção 9.2).</li>
+</ul>
+<h3 id="contadores">Contadores<a class="headerlink" href="#contadores" title="Permanent link">&para;</a></h3>
+<p>Os parâmetros do <code>CTU</code> são <code>CU</code>, <code>R</code>, <code>PV</code>, <code>Q</code> e <code>CV</code>, e o <code>CTD</code> tem <code>CD</code>, <strong><code>LD</code></strong>, <code>PV</code>, <code>Q</code> e <code>CV</code>. O <code>CTUD</code> junta os dois (SIEMENS, 2024c, seção 9.3). Atenção: o texto do manual às vezes chama o parâmetro de <code>LOAD</code>, mas a tabela de parâmetros e a sintaxe SCL usam <code>LD</code>. O tipo do valor de contagem pode ser inteiro com ou sem sinal de 8, 16 ou 32 bits (SIEMENS, 2024c, seção 9.3).</p>
+<p>Segundo o manual, o valor de <code>PV</code> é carregado em <code>CV</code> quando o parâmetro de carga <strong>muda de 0 para 1</strong> (SIEMENS, 2024c, seção 9.3). No corpo do CTD da norma, a carga ocorre enquanto <code>LD</code> está verdadeira (INTERNATIONAL ELECTROTECHNICAL COMMISSION, 2003). Ver <a href="../contadores/">contadores</a>.</p>
+<h3 id="comparacao">Comparação<a class="headerlink" href="#comparacao" title="Permanent link">&para;</a></h3>
+<p>O manual lista as seis relações e exige que <code>MIN</code>, <code>VAL</code> e <code>MAX</code> do <code>IN_Range</code> e do <code>OUT_Range</code> tenham o mesmo tipo. <code>IN_Range</code> é verdadeira se <code>MIN &lt;= VAL &lt;= MAX</code>, e <code>OUT_Range</code> se <code>VAL &lt; MIN</code> ou <code>VAL &gt; MAX</code> (SIEMENS, 2024c, seção 9.4). No pacote Safety, a instrução <code>CMP ==</code> aceita <code>INT</code>, <code>DINT</code>, <code>TIME</code> e <code>WORD</code> e combina com o resultado do trecho por E em série e por OU em paralelo (SIEMENS, 2024a).</p>
+<h3 id="matematica">Matemática<a class="headerlink" href="#matematica" title="Permanent link">&para;</a></h3>
+<p>Nas instruções <code>ADD</code>, <code>SUB</code>, <code>MUL</code> e <code>DIV</code>, os operandos e o resultado têm o mesmo tipo. A divisão de inteiros <strong>trunca</strong> a parte fracionária (SIEMENS, 2024c, seção 9.5). A Siemens define o que a norma deixa para a implementação:</p>
+<ul>
+<li><strong>Resultado fora da faixa:</strong> <code>ENO = 0</code>, e a parte menos significativa do resultado que cabe no destino é devolvida.</li>
+<li><strong>Divisão por zero:</strong> <code>ENO = 0</code>, o resultado é indefinido e zero é devolvido.</li>
+<li><strong><code>MOD</code> com divisor zero:</strong> <code>ENO = 0</code> e o resultado é zero (SIEMENS, 2024c, seção 9.5).</li>
+</ul>
+<p>A norma só diz que esses casos são erros, com <code>ENO</code> zerado e saídas dependentes da implementação (INTERNATIONAL ELECTROTECHNICAL COMMISSION, 2003). Ver <a href="../matematica/">matemática</a>.</p>
+<h3 id="transferencia-e-conversao">Transferência e conversão<a class="headerlink" href="#transferencia-e-conversao" title="Permanent link">&para;</a></h3>
+<p>O manual manda copiar um dado elementar com <code>MOVE</code>, um vetor de tipo elementar com <code>MOVE_BLK</code> ou <code>UMOVE_BLK</code>, uma estrutura com <code>MOVE</code> e uma cadeia de texto com <code>S_MOVE</code>. O tipo <code>Bool</code> se copia com <code>SET_BF</code>, <code>RESET_BF</code>, <code>R</code>, <code>S</code> ou bobina de saída. O <code>MOVE_BLK</code> não copia vetores nem estruturas (SIEMENS, 2024c, seção 9.6).</p>
+<ul>
+<li><strong><code>ROUND</code></strong> arredonda para o inteiro mais próximo e, no meio, para o <strong>par</strong>: <code>ROUND(10.5) = 10</code> e <code>ROUND(11.5) = 12</code>. O <strong><code>TRUNC</code></strong> corta em direção a zero (SIEMENS, 2024c, seção 9.7). É a mesma regra da norma (INTERNATIONAL ELECTROTECHNICAL COMMISSION, 2003).</li>
+<li><strong><code>CONV</code> e BCD:</strong> as conversões de e para <code>BCD16</code> só valem com <code>Int</code>, e de e para <code>BCD32</code> só com <code>DInt</code> (SIEMENS, 2024c, seção 9.7).</li>
+<li><strong>Machine Expert:</strong> <code>REAL_TO_INT(1.5)</code> dá 2 e <code>REAL_TO_INT(-1.5)</code> dá −2. Se o valor passa da faixa do inteiro, o resultado é indefinido e pode causar uma exceção do controlador. O guia manda validar a faixa na aplicação. O <code>TRUNC</code> converte para <code>DINT</code> e o <code>TRUNC_INT</code> para <code>INT</code>, e o resultado fora da faixa depende da plataforma (SCHNEIDER ELECTRIC, 2019b, p. 846 e 854).</li>
+</ul>
+<p>Ver <a href="../transferencia-e-conversao/">transferência e conversão</a>.</p>
+<h3 id="saltos-retorno-e-tempo-de-ciclo">Saltos, retorno e tempo de ciclo<a class="headerlink" href="#saltos-retorno-e-tempo-de-ciclo" title="Permanent link">&para;</a></h3>
+<p>No S7-1200, o rótulo é único dentro do bloco, o salto pode ser para a frente ou para trás, vários saltos podem ir ao mesmo rótulo, e <strong>não se salta de um bloco para outro</strong> (SIEMENS, 2024c, seção 9.8). A instrução <code>RET</code> encerra o bloco. Em um FC ou FB, o valor de <code>Return_Value</code> volta ao bloco chamador como o <code>ENO</code> da caixa de chamada (SIEMENS, 2024c, seção 9.8).</p>
+<p>O <code>RE_TRIGR</code> reinicia a monitoração do tempo de ciclo e pode estender a varredura em no máximo 10 vezes o tempo máximo configurado. O tempo máximo de ciclo vai de 1 ms a 6000 ms, com padrão de 150 ms (SIEMENS, 2024c, seção 9.8). No S7-1500, se o ciclo excede o máximo, o sistema operacional chama o OB 80. Se o OB não existe, a CPU vai para STOP, e na segunda ultrapassagem vai para STOP de qualquer forma (SIEMENS, 2026, seção 14.5.3). Ver <a href="../fluxo-do-programa/">fluxo do programa</a>.</p>
+<h3 id="deslocamento">Deslocamento<a class="headerlink" href="#deslocamento" title="Permanent link">&para;</a></h3>
+<p>No S7-1200, o deslocamento insere zeros nas posições vagas. Com <code>N = 0</code>, o valor passa sem mudança. Com <code>N</code> maior que a largura do dado, tudo é deslocado para fora e o resultado é zero. O <code>ENO</code> é sempre verdadeiro (SIEMENS, 2024c, seção 9.10). No Machine Expert, se <code>n</code> excede a largura do tipo, o resultado <strong>depende do sistema-alvo</strong>: alguns preenchem com zeros, outros usam <code>n MOD &lt;largura do registrador&gt;</code> (SCHNEIDER ELECTRIC, 2019b, p. 814). Ver <a href="../deslocamento-e-sequenciadores/">deslocamento e sequenciadores</a>.</p>
+<h3 id="acesso-imediato-a-es">Acesso imediato à E/S<a class="headerlink" href="#acesso-imediato-a-es" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>S7-1200:</strong> a leitura imediata de uma entrada física usa <code>:P</code> depois do endereço, como em <code>%I3.4:P</code>. Os bits são lidos direto da entrada física, e a imagem de processo <strong>não</strong> é atualizada. A escrita imediata, como em <code>%Q3.4:P</code>, grava na imagem de saída e também direto na saída física (SIEMENS, 2024c, seção 9.1.1).</li>
+<li><strong>S7-1500:</strong> a imagem de processo é dividida em até 32 partições. A partição 0 é atualizada automaticamente a cada ciclo, junto ao OB 1. As partições 1 a 31 podem ser atribuídas a outros OBs, ou atualizadas no programa com <code>UPDAT_PI</code> e <code>UPDAT_PO</code>. Uma escrita direta na E/S também grava a imagem de processo, o que evita que a saída da imagem sobrescreva o valor depois (SIEMENS, 2026, seção 9.1.3).</li>
+<li><strong>M241:</strong> a leitura imediata é feita com <code>GetImmediateFastInput</code>, que só devolve o valor e não atualiza o canal de entrada. A escrita imediata de saídas rápidas é feita com <code>PhysicalWriteFastOutputs</code>, que escreve as saídas ao mesmo tempo (SCHNEIDER ELECTRIC, 2019b, capítulo de conversão de projetos).</li>
+</ul>
+<h3 id="forcamento">Forçamento<a class="headerlink" href="#forcamento" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>S7-1200:</strong> não é possível forçar um endereço <code>I</code> ou <code>Q</code>. Força-se a periferia, com <code>I_:P</code> e <code>Q_:P</code>. A CPU aplica o valor forçado à imagem de entrada antes de executar o programa e à imagem de saída antes de gravar nos módulos. Os valores forçados ficam na CPU, e a ação <strong>permanece ativa mesmo depois de fechar o STEP 7</strong>, até o forçamento ser parado online. Pontos de E/S digitais atribuídos a HSC, PWM e PTO não podem ser forçados. Com algum ponto forçado, a CPU não permite habilitar as saídas em STOP (SIEMENS, 2024c, seção 15.17).</li>
+<li><strong>Programas de segurança:</strong> não é possível forçar F-I/O (SIEMENS, 2018).</li>
+<li><strong>M241:</strong> as saídas forçadas precisam estar em uma tarefa em execução, e um ciclo de energia apaga os forçamentos de saída (SCHNEIDER ELECTRIC, 2018). As variáveis implícitas de forçamento não existem para variáveis declaradas com <code>AT</code> (SCHNEIDER ELECTRIC, 2019b, p. 162 e 170). Forçar as saídas lógicas da biblioteca HSC é permitido, mas sem efeito no hardware enquanto a função está ativa (SCHNEIDER ELECTRIC, [s. d.]d).</li>
+</ul>
+<p>Ver <a href="../imediatas-e-forcamento/">instruções imediatas e forçamento</a>.</p>
+<h2 id="o-que-ficou-sem-verificacao">O que ficou sem verificação<a class="headerlink" href="#o-que-ficou-sem-verificacao" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Páginas do S7-1200 além dos trechos citados:</strong> li as seções que sustentam as afirmações acima. Falta ler, por exemplo, as instruções de lógica de palavra e as de seleção.</li>
+<li><strong>S7-1500:</strong> não há manual de instruções entre os arquivos. As instruções do S7-1500 foram tratadas só pelo que o manual de sistema diz, e o manual do S7-1200 não vale automaticamente para ele.</li>
+<li><strong>Comportamento dos blocos da biblioteca Standard da Schneider:</strong> os manuais enviados confirmam os nomes e a existência, e não o comportamento detalhado de <code>TON</code>, <code>TOF</code>, <code>TP</code>, <code>CTU</code>, <code>CTD</code> e <code>CTUD</code>.</li>
+<li><strong>Edições novas:</strong> o manual do S7-1200 é da V4.7, de 12/2024, e não verifiquei versões posteriores.</li>
+</ul>
+<h2 id="atualizacoes-e-comparacao-com-versoes-mais-recentes">Atualizações e comparação com versões mais recentes<a class="headerlink" href="#atualizacoes-e-comparacao-com-versoes-mais-recentes" title="Permanent link">&para;</a></h2>
+<p>Consulta em 21 nov. 2026.</p>
+<table>
+<thead>
+<tr>
+<th>Fonte</th>
+<th>Versão mais recente encontrada</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Siemens, manual do S7-1200 V4.7 (12/2024)</td>
+<td>Não encontrei versão posterior além da ajuda V21 do TIA Portal.</td>
+<td>Não comparei com a V21.</td>
+</tr>
+<tr>
+<td>Siemens, manual do S7-1500 (11/2026)</td>
+<td>É a versão enviada, a mais recente que conheço.</td>
+<td>Sem comparação necessária.</td>
+</tr>
+<tr>
+<td>Siemens, Programming Guideline V1.6 (12/2018)</td>
+<td>Não encontrei versão posterior.</td>
+<td></td>
+</tr>
+<tr>
+<td>Schneider, guia do Machine Expert (12/2019)</td>
+<td>Ajuda das versões 2.1 e 2.2 (SCHNEIDER ELECTRIC, 2019a; SCHNEIDER ELECTRIC, 2022).</td>
+<td>O guia de 2019 é da versão 1.2. Não comparei os operadores com as versões 2.x.</td>
+</tr>
+<tr>
+<td>Schneider, Programming Guide do M241 (03/2018)</td>
+<td>EIO0000003059, versão 10, de 1 abr. 2026 (SCHNEIDER ELECTRIC, 2026).</td>
+<td>Não abri o PDF da versão 10.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Status de validação</p>
+<p>Esta página não traz código. As afirmações de comportamento estão ligadas a um manual e a uma seção. O que não pôde ser confirmado está marcado.</p>
+</div>
+<p>Fontes: ver <a href="../../99-referencias/">Referências</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
+        
+          
+          <a href="../imediatas-e-forcamento/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Imediatas e forçamento de E/S">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Imediatas e forçamento de E/S
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../04-fbd/" class="md-footer__link md-footer__link--next" aria-label="Próximo: 4. FBD">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Próximo
+              </span>
+              <div class="md-ellipsis">
+                4. FBD
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
